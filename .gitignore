@@ -1,0 +1,14 @@
+# Python virtual environment (generated, anyone can recreate it)
+.venv/
+
+# Python's compiled cache files (generated automatically)
+__pycache__/
+
+# Secrets: real API keys, never on GitHub
+.env
+
+# Future database files (customer reviews = private data)
+*.db
+
+# VS Code's personal editor settings
+.vscode/
