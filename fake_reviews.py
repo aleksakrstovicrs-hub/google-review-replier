@@ -1,0 +1,58 @@
+FAKE_REVIEWS = [
+    {
+        "id": "rev_001",
+        "reviewer_name": "Marko P",
+        "rating": 5,
+        "text": "Divna galerija, ljubazno osoblje",
+        "created_at": "2026-11-28",
+    },
+    {
+        "id": "rev_002",
+        "reviewer_name": "Marija V",
+        "rating": 4,
+        "text": "lepa galerija ali fali svetla",
+        "created_at": "2026-11-29",
+    },
+    {
+        "id": "rev_003",
+        "reviewer_name": "Uros S",
+        "rating": 5,
+        "text": "Odlično!",
+        "created_at": "2026-11-21",
+    },
+    {
+        "id": "rev_004",
+        "reviewer_name": "Olivera",
+        "rating": 3,
+        "text": "Nije toliko loše",
+        "created_at": "2026-11-27",
+    },
+    {
+        "id": "rev_005",
+        "reviewer_name": "Doroteja",
+        "rating": 5,
+        "text": "Prelepo i mnogo dobro",
+        "created_at": "2026-11-28",
+    },
+    {
+        "id": "rev_006",
+        "reviewer_name": "Milutin",
+        "rating": 1,
+        "text": "Ужасна галерија не посећивати",
+        "created_at": "2026-11-25",
+    },
+    {
+        "id": "rev_007",
+        "reviewer_name": "Peter",
+        "rating": 5,
+        "text": "The gallery looks great!",
+        "created_at": "2026-11-28",
+    },
+    {
+        "id": "rev_008",
+        "reviewer_name": "Dorotea",
+        "rating": 1,
+        "text": "Uzasno i želim sve najgore svima na svetu sve vam jebem",
+        "created_at": "2026-11-27",
+    },
+]
