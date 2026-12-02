@@ -1,5 +1,6 @@
 from checks import has_signature
 import sqlite3
+from checks import has_right_length
 
 connection = sqlite3.connect("reviews.db")
 connection.row_factory = sqlite3.Row
@@ -7,15 +8,23 @@ rows = connection.execute(
     "SELECT id, draft_reply FROM reviews WHERE status = 'drafted'"
 ).fetchall()
 
-failed = 0
+failed_length = 0
+failed_signature = 0
 
 for review in rows:
     if not has_signature(review["draft_reply"]):
         print("REVIEW ID:", review["id"])
         print("DRAFT REPLY:", review["draft_reply"])
         print("This review does not have the signature 'ArtMoment' in the draft reply.")
-        failed += 1
+        failed_signature += 1
 
-print("Number of rows checked:", len(rows))
-print("Number of reviews without signature:", failed)
+    if not has_right_length(review["draft_reply"]):
+        print("REVIEW ID:", review["id"])
+        print("DRAFT REPLY:", review["draft_reply"])
+        print("This review does not have the right length (2-4 sentences).")
+        failed_length += 1
+
+print("Checked:", len(rows))
+print("Failed (Wrong Length):", failed_length)
+print("Failed (No Signature):", failed_signature)
 connection.close()
