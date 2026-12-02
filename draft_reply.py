@@ -1,5 +1,5 @@
 import os
-from fake_reviews import FAKE_REVIEWS
+import sqlite3
 from dotenv import load_dotenv
 from openai import OpenAI
 
@@ -36,7 +36,11 @@ Nikada:
 Vrati samo tekst odgovora, bez navodnika i objašnjenja.
 """
 
-for review in FAKE_REVIEWS:
+connection = sqlite3.connect("reviews.db")
+connection.row_factory = sqlite3.Row 
+rows = connection.execute("SELECT id, text FROM reviews WHERE status = 'new'").fetchall()
+
+for review in rows:
     review_text = review["text"]          # ← "this pass's review", not always #5
 
     response = client.responses.create(
@@ -47,3 +51,10 @@ for review in FAKE_REVIEWS:
     print("REVIEW:", review_text)         # ← indented: once per review
     print("REPLY: ", response.output_text)
     print("-----")
+
+    connection.execute(
+        "UPDATE reviews SET draft_reply = ?, status = 'drafted' WHERE id = ?",
+        (response.output_text, review["id"]),
+    )
+connection.commit()
+connection.close()
