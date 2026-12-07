@@ -56,5 +56,6 @@ for review in rows:
         "UPDATE reviews SET draft_reply = ?, status = 'drafted' WHERE id = ?",
         (response.output_text, review["id"]),
     )
+        
 connection.commit()
 connection.close()
