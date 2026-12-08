@@ -1,0 +1,26 @@
+import os
+import requests
+import sqlite3
+from dotenv import load_dotenv
+
+load_dotenv()
+connection = sqlite3.connect("reviews.db")
+connection.row_factory = sqlite3.Row
+rows = connection.execute('''SELECT id, text, draft_reply reviews WHERE status = 'drafted' ''').fetchall()
+
+token = os.environ["TELEGRAM_BOT_TOKEN"]
+chat = os.environ["TELEGRAM_CHAT_ID"]
+url = f"https://api.telegram.org/bot9242149269:AAG5u5F7rB8Aj9DVOlkMPE9Ao0DgvZQVc0Q/sendMessage"
+
+for review in rows:
+    respond = requests.post(url, data={
+        "chat_id": chat,
+        "text": {review['draft_reply']},
+    })
+    
+    connection.execute('''UPDATE reviews SET status = 'sent' WHERE id = ?''')
+    
+connection.commit()
+connection.close()
+
+    
