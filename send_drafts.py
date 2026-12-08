@@ -13,14 +13,19 @@ chat = os.environ["TELEGRAM_CHAT_ID"]
 url = f"https://api.telegram.org/bot{token}/sendMessage"
 
 for review in rows:
-    respond = requests.post(url, data={
+    buttons = {
+        "inline_keyboard": [[
+            {"text": "✅ Odobri", "callback_data": f"approve:{review['id']}"},
+            {"text": "✏️ Ispravi", "callback_data": f"edit:{review['id']}"},
+            ]]
+    }
+    respond = requests.post(url, json={
         "chat_id": chat,
         "text": f"Review: {review['text']}\n\nDraft: {review['draft_reply']}",
+        "reply_markup": buttons,
     })
     
     connection.execute('''UPDATE reviews SET status = 'sent' WHERE id = ?''', (review["id"],))
     
 connection.commit()
 connection.close()
-
-    
