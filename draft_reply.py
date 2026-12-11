@@ -36,26 +36,32 @@ Nikada:
 Vrati samo tekst odgovora, bez navodnika i objašnjenja.
 """
 
-connection = sqlite3.connect("reviews.db")
-connection.row_factory = sqlite3.Row 
-rows = connection.execute("SELECT id, text FROM reviews WHERE status = 'new'").fetchall()
+def run_drafting():
+    
 
-for review in rows:
-    review_text = review["text"]          # ← "this pass's review", not always #5
+    connection = sqlite3.connect("reviews.db")
+    connection.row_factory = sqlite3.Row 
+    rows = connection.execute("SELECT id, text FROM reviews WHERE status = 'new'").fetchall()
 
-    response = client.responses.create(
-        model=model,
-        instructions=INSTRUCTIONS,
-        input=review_text,
-    )
-    print("REVIEW:", review_text)         # ← indented: once per review
-    print("REPLY: ", response.output_text)
-    print("-----")
+    for review in rows:
+        review_text = review["text"]          # ← "this pass's review", not always #5
 
-    connection.execute(
-        "UPDATE reviews SET draft_reply = ?, status = 'drafted' WHERE id = ?",
-        (response.output_text, review["id"]),
-    )
+        response = client.responses.create(
+            model=model,
+            instructions=INSTRUCTIONS,
+            input=review_text,
+        )
+        print("REVIEW:", review_text)         # ← indented: once per review
+        print("REPLY: ", response.output_text)
+        print("-----")
+
+        connection.execute(
+            "UPDATE reviews SET draft_reply = ?, status = 'drafted' WHERE id = ?",
+            (response.output_text, review["id"]),
+        )
         
-connection.commit()
-connection.close()
+    connection.commit()
+    connection.close()
+
+if __name__ == "__main__":
+    run run_drafting()

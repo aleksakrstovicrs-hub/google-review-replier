@@ -1,4 +1,3 @@
-import time
 import os
 import sqlite3
 import requests
@@ -12,10 +11,12 @@ chat = os.environ["TELEGRAM_CHAT_ID"]
 
 url = f"https://api.telegram.org/bot{token}/getUpdates"
 
-while True:
+def run_handle_taps():
+
+
     updates = requests.get(url).json()["result"]   # ask for news every round
     connection = sqlite3.connect("reviews.db")
-    
+
 
     for update in updates:
         # --- KIND 1: someone tapped a button ---
@@ -69,4 +70,7 @@ while True:
 
     connection.commit()
     connection.close()
-    time.sleep(3)
+
+        
+if __name__ == "__main__":
+    run_handle_taps()
