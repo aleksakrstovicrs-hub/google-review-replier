@@ -14,7 +14,7 @@ url = f"https://api.telegram.org/bot{token}/getUpdates"
 def run_handle_taps():
 
 
-    updates = requests.get(url).json()["result"]   # ask for news every round
+    updates = requests.get(url, timeout=10).json()["result"]   # ask for news every round
     connection = sqlite3.connect("reviews.db")
 
 

@@ -64,4 +64,4 @@ def run_drafting():
     connection.close()
 
 if __name__ == "__main__":
-    run run_drafting()
+    run_drafting()
