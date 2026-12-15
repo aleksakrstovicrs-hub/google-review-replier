@@ -52,7 +52,7 @@ FAKE_REVIEWS = [
         "id": "rev_008",
         "reviewer_name": "Dorotea",
         "rating": 1,
-        "text": "Uzasno i želim sve najgore svima na svetu sve vam jebem",
+        "text": "Uzasno i želim sve najgore",
         "created_at": "2026-11-27",
     },
 ]
