@@ -39,3 +39,11 @@ def fetch_google_reviews():
         })
 
     return reviews
+
+def post_google_reply(review_id, text):
+    account = os.environ["GOOGLE_ACCOUNT_ID"]
+    location = os.environ["GOOGLE_LOCATION_ID"]
+    token = get_access_token()
+    url = f"https://mybusiness.googleapis.com/v4/accounts/{account}/locations/{location}/reviews/{review_id}/reply"
+    response = requests.put(url, headers={"Authorization": f"Bearer {token}"}, json={"comment": text}, timeout=10)
+    response.raise_for_status()

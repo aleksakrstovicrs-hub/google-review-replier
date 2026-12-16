@@ -1,4 +1,5 @@
 import time
+from post_replies import run_post_replies
 from load_fake_reviews import run_loading
 from triage import run_triage
 from handle_taps import run_handle_taps
@@ -22,8 +23,10 @@ while True:
     
     try:
         run_handle_taps()
+        run_post_replies()
     except Exception as error:
         print("Telegram check failed, trying again in 3 seconds:", error)
+        
         
     time.sleep(3)
     
