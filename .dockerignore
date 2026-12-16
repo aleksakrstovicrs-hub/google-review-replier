@@ -1,0 +1,5 @@
+.env
+.venv
+reviews.db
+__pycache__
+.git
