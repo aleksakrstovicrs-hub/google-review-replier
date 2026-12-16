@@ -18,5 +18,8 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q .
 
+      - name: Run tests
+        run: pytest      
+
       - name: Build Docker image
         run: docker build -t review-replier .
